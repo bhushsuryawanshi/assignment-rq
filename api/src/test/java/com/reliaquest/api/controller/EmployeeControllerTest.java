@@ -283,14 +283,16 @@ class EmployeeControllerTest {
                 mockEmployeeService.stubFor(WireMock.get(requestBuilder).willReturn(responseBuilder));
                 break;
             case "POST":
-                var postBuilder = WireMock.post(requestBuilder).withHeader("Content-Type", WireMock.equalTo("application/json"));
+                var postBuilder =
+                        WireMock.post(requestBuilder).withHeader("Content-Type", WireMock.equalTo("application/json"));
                 if (requestBodyContent != null) {
                     postBuilder.withRequestBody(WireMock.containing(requestBodyContent));
                 }
                 mockEmployeeService.stubFor(postBuilder.willReturn(responseBuilder));
                 break;
             case "DELETE":
-                var deleteBuilder = WireMock.delete(requestBuilder).withHeader("Content-Type", WireMock.equalTo("application/json"));
+                var deleteBuilder = WireMock.delete(requestBuilder)
+                        .withHeader("Content-Type", WireMock.equalTo("application/json"));
                 if (requestBodyContent != null) {
                     deleteBuilder.withRequestBody(WireMock.containing(requestBodyContent));
                 }
