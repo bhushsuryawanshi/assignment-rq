@@ -1,0 +1,12 @@
+logging.level.com.reliaquest: DEBUG
+spring:
+  application:
+    name: employee-api
+  main:
+    allow-bean-definition-overriding: true
+server.port: 8111
+
+# Employee service configuration for Feign client
+employee:
+  service:
+    url: http://localhost:8112

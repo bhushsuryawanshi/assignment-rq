@@ -1,0 +1,25 @@
+plugins {
+    id 'project-conventions'
+}
+
+dependencies {
+    implementation platform('org.springframework.cloud:spring-cloud-dependencies:2023.0.4')
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.cloud:spring-cloud-starter-openfeign'
+    //    implementation 'net.datafaker:datafaker:2.3.1'
+    
+    // Feign Jackson support
+    implementation 'io.github.openfeign:feign-jackson:13.1'
+
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+    testImplementation 'org.wiremock:wiremock-standalone:3.4.2'
+    testImplementation 'org.testcontainers:junit-jupiter:1.19.3'
+}
+
+springBoot {
+    mainClass = 'com.reliaquest.api.ApiApplication'
+}

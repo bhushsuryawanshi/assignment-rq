@@ -1,0 +1,16 @@
+logging:
+  level:
+    com.reliaquest: DEBUG
+    com.github.tomakehurst.wiremock: DEBUG
+
+spring:
+  application:
+    name: employee-api-test
+
+# Test configuration
+employee:
+  service:
+    url: http://localhost:${wiremock.port:8080}
+
+
+
